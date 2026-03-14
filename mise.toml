@@ -1,0 +1,32 @@
+[tools]
+node = "24.14.0"
+"aqua:ysugimoto/falco" = "2.3.0"
+"npm:pnpm" = "10.32.1"
+"aqua:mikefarah/yq" = "4.52.4"
+
+[env]
+_.path = ['{{ config_root }}/node_modules/.bin']
+
+[tasks."setup"]
+run = """
+pnpm install --frozen-lockfile
+"""
+
+[tasks."start:demo"]
+run = """
+falco simulate --proxy ./demo/main.vcl
+"""
+
+[tasks.build]
+depends = ["build:*"]
+
+[tasks."build:liquid"]
+run = """
+tsx ./scripts/build.ts
+"""
+
+[tasks."build:falco-fmt"]
+run = """
+falco fmt --write ./useragent-parser.vcl
+"""
+wait_for = ["build:liquid"]
