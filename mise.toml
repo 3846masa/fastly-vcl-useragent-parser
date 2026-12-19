@@ -7,9 +7,12 @@ node = "24.14.0"
 [env]
 _.path = ['{{ config_root }}/node_modules/.bin']
 
+[hooks]
+postinstall = { task = "setup" }
+
 [tasks."setup"]
 run = """
-pnpm install --frozen-lockfile
+pnpm install
 """
 
 [tasks."start:demo"]
