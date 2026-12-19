@@ -1,0 +1,10 @@
+{
+  "extends": ["github>3846masa/configs//renovate/default#7d04cb25923910895342f36751d29386812720e8"],
+  "packageRules": [
+    {
+      "matchPackageNames": ["https://github.com/ua-parser/uap-core.git"],
+      "addLabels": ["uap-core"],
+      "automerge": false
+    }
+  ]
+}
