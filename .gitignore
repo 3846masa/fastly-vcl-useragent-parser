@@ -215,3 +215,6 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/node,windows,macos,linux
+
+# Generated test fixtures from uap-core
+tests/generated.test.vcl

@@ -1,0 +1,17 @@
+{%- for test in tests %}
+// @suite: {{ test.label }}
+sub test_{{ test.name }} {
+  set req.http.User-Agent = {{ test.userAgent }};
+  declare local var.result STRING = {{ test.fn }}();
+{%- for field in test.fields %}
+  declare local var.{{ field.name }} STRING = subfield(var.result, "{{ field.name }}");
+{%- if field.other %}
+  if (std.strlen(var.{{ field.name }}) > 0) {
+    assert.equal(var.{{ field.name }}, "Other");
+  }
+{%- else %}
+  assert.equal(var.{{ field.name }}, {{ field.expected }});
+{%- endif %}
+{%- endfor %}
+}
+{% endfor -%}

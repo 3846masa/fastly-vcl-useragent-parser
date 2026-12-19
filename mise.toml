@@ -23,6 +23,13 @@ falco simulate --proxy ./demo/main.vcl
 [tasks.build]
 depends = ["build:*"]
 
+[tasks."test"]
+depends = ["build"]
+run = """
+tsx ./scripts/generate-tests.ts
+falco test -I . -I tests ./demo/main.vcl
+"""
+
 [tasks."build:liquid"]
 run = """
 tsx ./scripts/build.ts
