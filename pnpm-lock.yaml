@@ -18,8 +18,8 @@ importers:
         specifier: 4.3.3
         version: 4.3.3
       liquidjs:
-        specifier: 10.31.1
-        version: 10.31.1
+        specifier: 10.31.2
+        version: 10.31.2
       tsx:
         specifier: 4.23.16
         version: 4.23.16
@@ -212,8 +212,8 @@ packages:
     resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
-  liquidjs@10.31.1:
-    resolution: {integrity: sha512-JALKucOUATIZIkG17NVL/bVwuzpuWP99JJpjUAwJuzJJJ32oOOV6+VXCDbamdkzWX432ajXnPo3aXl9fAS6Zwg==}
+  liquidjs@10.31.2:
+    resolution: {integrity: sha512-lF2lYLO7N3VwYmaPiKnrsK05KRuBjOt+LnUC/Old5E6vLFXyMzTq2sNUQjfGa15r82wq7DtmmZgxMhBBsGrZnw==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -356,7 +356,7 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
-  liquidjs@10.31.1:
+  liquidjs@10.31.2:
     dependencies:
       commander: 10.0.1
 
